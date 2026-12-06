@@ -1,4 +1,141 @@
+import models.User
+import service.UserAPI
 
-fun main(){
-    println("Menu...")
+private val api = UserAPI()
+
+fun main() {
+    while (true) {
+        println("\n--- Menu ---")
+        println("1) Add a user\n2) List users\n3) Delete a user\n0) Quit")
+        print("Choice: ")
+        when (readlnOrNull()?.trim()) {
+            "1" -> addUser()
+            "2" -> listUsers()
+            "3" -> deleteUser()
+            null, "0" -> {
+                println("Goodbye!")
+                return
+            }
+            else -> println("Invalid option.")
+        }
+    }
+}
+
+fun readName(): String {
+    while (true) {
+        print("Name: ")
+        val name = readlnOrNull()?.trim().orEmpty().replace("|", " ")
+        if (name.isNotEmpty()) return name
+        println("Name cannot be empty.")
+    }
+}
+
+fun readEmail(): String {
+    while (true) {
+        print("Email: ")
+        val email = readlnOrNull()?.trim().orEmpty()
+        if (!Regex("^[^@\\s|]+@[^@\\s|]+\\.[^@\\s|]+$").matches(email)) {
+            println("That doesn't look like a valid email (example: name@example.com).")
+        } else if (api.emailExists(email)) {
+            println("That email is already used by another user.")
+        } else {
+            return email
+        }
+    }
+}
+
+fun readGender(): String {
+    while (true) {
+        print("Gender (1 = Male, 2 = Female): ")
+        when (readlnOrNull()?.trim()) {
+            "1" -> return "Male"
+            "2" -> return "Female"
+            else -> println("Please type 1 or 2.")
+        }
+    }
+}
+
+fun readNumber(prompt: String, min: Double, max: Double): Double {
+    while (true) {
+        print(prompt)
+        val value = readlnOrNull()?.trim()?.replace(',', '.')?.toDoubleOrNull()
+        if (value != null && value in min..max) return value
+        println("Please enter a number between $min and $max.")
+    }
+}
+
+fun readHeightCm(): Double {
+    while (true) {
+        print("Height unit (1 = cm, 2 = feet and inches): ")
+        when (readlnOrNull()?.trim()) {
+            "1" -> return readNumber("Height in cm: ", 50.0, 272.0)
+            "2" -> {
+                val feet = readNumber("Feet: ", 1.0, 8.0)
+                val inches = readNumber("Inches: ", 0.0, 11.9)
+                val cm = Math.round((feet * 12 + inches) * 2.54 * 10) / 10.0
+                if (cm in 50.0..272.0) return cm
+                println("That height is outside the allowed range (50 to 272 cm).")
+            }
+            else -> println("Please type 1 or 2.")
+        }
+    }
+}
+
+fun addUser() {
+    println("\n--- Add a user ---")
+    val user: User = api.createUser(
+        name = readName(),
+        email = readEmail(),
+        gender = readGender(),
+        heightCm = readHeightCm(),
+        currentWeightKg = readNumber("Current weight in kg: ", 20.0, 500.0)
+    )
+
+    println("\nYou entered:\n  $user")
+    while (true) {
+        print("Save this user (S) or discard it (D)? ")
+        when (readlnOrNull()?.trim()?.lowercase()) {
+            "s" -> {
+                api.add(user)
+                println("Saved with ID ${user.id}.")
+                return
+            }
+            "d" -> {
+                println("Discarded. Nothing was saved.")
+                return
+            }
+            else -> println("Please type S or D.")
+        }
+    }
+}
+
+fun listUsers() {
+    val users = api.all()
+    if (users.isEmpty()) {
+        println("No users saved yet.")
+        return
+    }
+    users.forEach { println("  $it") }
+}
+
+fun deleteUser() {
+    if (api.all().isEmpty()) {
+        println("No users saved yet.")
+        return
+    }
+    listUsers()
+    print("ID of the user to delete: ")
+    val id = readlnOrNull()?.trim()?.toIntOrNull()
+    val user = id?.let { api.findById(it) }
+    if (user == null) {
+        println("No user with that ID.")
+        return
+    }
+    print("Delete ${user.name}? (y/n): ")
+    if (readlnOrNull()?.trim()?.lowercase() == "y") {
+        api.delete(user.id)
+        println("Deleted.")
+    } else {
+        println("Cancelled.")
+    }
 }
