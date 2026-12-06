@@ -1,17 +1,21 @@
 import models.User
 import service.UserAPI
+import service.WorkoutAPI
+import utils.workoutAPI
+import utils.workoutMenu
 
-private val api = UserAPI()
+val api = UserAPI()
 
 fun main() {
     while (true) {
         println("\n--- Menu ---")
-        println("1) Add a user\n2) List users\n3) Delete a user\n0) Quit")
+        println("1) Add a user\n2) List users\n3) Delete a user\n4) Workouts\n0) Quit")
         print("Choice: ")
         when (readlnOrNull()?.trim()) {
             "1" -> addUser()
             "2" -> listUsers()
             "3" -> deleteUser()
+            "4" -> workoutMenu()
             null, "0" -> {
                 println("Goodbye!")
                 return
@@ -134,7 +138,8 @@ fun deleteUser() {
     print("Delete ${user.name}? (y/n): ")
     if (readlnOrNull()?.trim()?.lowercase() == "y") {
         api.delete(user.id)
-        println("Deleted.")
+        val removed = workoutAPI.deleteForUser(user.id)
+        println("Deleted (and $removed workout(s) belonging to them).")
     } else {
         println("Cancelled.")
     }
