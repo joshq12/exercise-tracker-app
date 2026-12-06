@@ -188,4 +188,17 @@ class MenuTest {
         assertContains(out, "Added with ID")
         assertContains(out, "Lunge - Legs")
     }
+    @Test
+    fun `input ending in the middle of a question quits instead of looping forever`() {
+        val out = run("1", "Ann")          // input stops while the app is asking for the email
+        assertContains(out, "Input ended. Goodbye!")
+        assertTrue(api.all().isEmpty())
+    }
+
+    @Test
+    fun `input ending inside the workout menu also quits`() {
+        savedUser()
+        val out = run("4", "1")            // input stops while the app is asking for a user ID
+        assertContains(out, "Input ended. Goodbye!")
+    }
 }
