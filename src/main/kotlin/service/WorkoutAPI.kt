@@ -1,5 +1,6 @@
 package service
 
+import utils.AnsiColor
 import models.UserWeightWorkout
 import java.time.LocalDate
 
@@ -44,5 +45,11 @@ class WorkoutAPI {
         workouts.removeIf { it.userId == userId }
         return before - workouts.size
     }
+
+    fun forExercise(exerciseId: Int): List<UserWeightWorkout> = workouts.filter { it.exerciseId == exerciseId }
+
+    /** Workouts from [from] to [to], both days included. */
+    fun between(from: LocalDate, to: LocalDate): List<UserWeightWorkout> =
+        workouts.filter { !it.workoutDate.isBefore(from) && !it.workoutDate.isAfter(to) }
 }
 

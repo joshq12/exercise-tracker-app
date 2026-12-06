@@ -40,3 +40,5 @@ fun warning(text: String) = println(AnsiColor.YELLOW.paint(text, useColor))
 
 /** Prompt text in blue; use instead of print("...: "). */
 fun prompt(text: String) = print(AnsiColor.BLUE.paint(text, useColor))
+
+fun failure(text: String) = println(AnsiColor.RED.paint(text, useColor))

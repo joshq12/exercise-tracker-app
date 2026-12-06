@@ -15,12 +15,15 @@ fun main() {
         println(AnsiColor.YELLOW.paint("4)") + " Workouts")
         println(AnsiColor.RED.paint("0)") + " Quit")
         print(AnsiColor.GREEN.paint("Choice: "))
-
+        println(AnsiColor.YELLOW.paint("5)") + " Reports")
+        println(AnsiColor.BOLD.paint("6)") + " Search")
         when (readlnOrNull()?.trim()) {
             "1" -> addUser()
             "2" -> listUsers()
             "3" -> deleteUser()
             "4" -> workoutMenu()
+            "5" -> reportMenu()
+            "6" -> searchMenu()
             null, "0" -> {
                 println(AnsiColor.GREEN.paint("Goodbye!"))
                 return

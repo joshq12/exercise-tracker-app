@@ -14,16 +14,18 @@ val exerciseAPI = WeightExerciseAPI()
 
 fun workoutMenu() {
     while (true) {
-        println("\n--- Workouts ---")
-        println("1) Log a workout")
-        println("2) List all workouts")
-        println("3) List workouts for a user")
-        println("4) Update a workout")
-        println("5) Delete a workout")
-        println("6) List exercises")
-        println("7) Add an exercise")
-        println("0) Back")
-        print("Choice: ")
+        println()
+        println(AnsiColor.CYAN.paint(AnsiColor.BOLD.paint("=== Workouts ===")))
+        println(AnsiColor.YELLOW.paint("1)") + " Log a workout")
+        println(AnsiColor.YELLOW.paint("2)") + " List all workouts")
+        println(AnsiColor.YELLOW.paint("3)") + " List workouts for a user")
+        println(AnsiColor.YELLOW.paint("4)") + " Update a workout")
+        println(AnsiColor.YELLOW.paint("5)") + " Delete a workout")
+        println(AnsiColor.YELLOW.paint("6)") + " List exercises")
+        println(AnsiColor.YELLOW.paint("7)") + " Add an exercise")
+        println(AnsiColor.RED.paint("0)") + " Back")
+        print(AnsiColor.GREEN.paint("Choice: "))
+
         when (readlnOrNull()?.trim()) {
             "1" -> logWorkout()
             "2" -> listWorkouts(workoutAPI.all())
@@ -33,10 +35,11 @@ fun workoutMenu() {
             "6" -> listExercises()
             "7" -> addExercise()
             null, "0" -> return
-            else -> println("Invalid option.")
+            else -> println(AnsiColor.RED.paint("Invalid option."))
         }
     }
 }
+
 
 fun readInt(prompt: String, min: Int, max: Int): Int {
     while (true) {

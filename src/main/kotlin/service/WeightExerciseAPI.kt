@@ -29,4 +29,15 @@ class WeightExerciseAPI {
     fun all(): List<WeightExercise> = exercises.toList()
 
     fun findById(id: Int): WeightExercise? = exercises.find { it.id == id }
+
+    /** Exercises whose name, muscle group, equipment or difficulty contains [text] (ignores case). */
+    fun search(text: String): List<WeightExercise> {
+        val q = text.trim()
+        return exercises.filter {
+            it.name.contains(q, ignoreCase = true) ||
+                    it.muscleGroup.contains(q, ignoreCase = true) ||
+                    it.equipment.contains(q, ignoreCase = true) ||
+                    it.difficultyLevel.contains(q, ignoreCase = true)
+        }
+    }
 }

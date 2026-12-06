@@ -29,4 +29,10 @@ class UserAPI {
 
     fun emailExists(email: String): Boolean =
         users.any { it.email.equals(email.trim(), ignoreCase = true) }
+
+    /** Users whose name or email contains [text] (ignores case). */
+    fun search(text: String): List<User> {
+        val q = text.trim()
+        return users.filter { it.name.contains(q, ignoreCase = true) || it.email.contains(q, ignoreCase = true) }
+    }
 }
