@@ -1,9 +1,11 @@
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
+import utils.AnsiColor
 
-class MainTest {
+abstract class MainTest {
     @Test
     fun main() {
+
     }
 
     @Test
@@ -38,4 +40,8 @@ class MainTest {
     fun deleteUser() {
     }
 
+    @Test
+    internal fun AnsiColor() {
+    println(utils.AnsiColor.GREEN.paint("colour test"))
+    }
 }

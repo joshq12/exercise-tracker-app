@@ -1,30 +1,34 @@
 import models.User
 import service.UserAPI
-import service.WorkoutAPI
 import utils.workoutAPI
 import utils.workoutMenu
-
+import utils.AnsiColor
 val api = UserAPI()
 
 fun main() {
     while (true) {
-        println("\n--- Menu ---")
-        println("1) Add a user\n2) List users\n3) Delete a user\n4) Workouts\n0) Quit")
-        print("Choice: ")
+        println()
+        println(AnsiColor.CYAN.paint(AnsiColor.BOLD.paint("=== Exercise Tracker ===")))
+        println(AnsiColor.YELLOW.paint("1)") + " Add a user")
+        println(AnsiColor.YELLOW.paint("2)") + " List users")
+        println(AnsiColor.YELLOW.paint("3)") + " Delete a user")
+        println(AnsiColor.YELLOW.paint("4)") + " Workouts")
+        println(AnsiColor.RED.paint("0)") + " Quit")
+        print(AnsiColor.GREEN.paint("Choice: "))
+
         when (readlnOrNull()?.trim()) {
             "1" -> addUser()
             "2" -> listUsers()
             "3" -> deleteUser()
             "4" -> workoutMenu()
             null, "0" -> {
-                println("Goodbye!")
+                println(AnsiColor.GREEN.paint("Goodbye!"))
                 return
             }
-            else -> println("Invalid option.")
+            else -> println(AnsiColor.RED.paint("Invalid option."))
         }
     }
 }
-
 fun readName(): String {
     while (true) {
         print("Name: ")
@@ -142,5 +146,8 @@ fun deleteUser() {
         println("Deleted (and $removed workout(s) belonging to them).")
     } else {
         println("Cancelled.")
+    }
+    fun AnsiColor() {
+        println(utils.AnsiColor.GREEN.paint("colour test"))
     }
 }
