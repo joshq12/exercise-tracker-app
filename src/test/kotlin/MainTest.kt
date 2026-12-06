@@ -1,6 +1,4 @@
 import utils.useColor
-import utils.exerciseAPI
-import utils.workoutAPI
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.PrintStream

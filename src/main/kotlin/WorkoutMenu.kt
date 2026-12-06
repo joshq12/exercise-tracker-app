@@ -1,13 +1,9 @@
-package utils
-
-import api
-import listUsers
 import models.User
 import models.UserWeightWorkout
 import models.WeightExercise
-import readNumber
 import service.WeightExerciseAPI
 import service.WorkoutAPI
+import utils.AnsiColor
 
 val workoutAPI = WorkoutAPI()
 val exerciseAPI = WeightExerciseAPI()
@@ -126,7 +122,7 @@ fun logWorkout() {
 
 fun listWorkoutsForUser() {
     val user = pickUser() ?: return
-    println("\nWorkouts for ${user.name}:")
+    utils.heading("Workouts for ${user.name}")
     listWorkouts(workoutAPI.forUser(user.id))
 }
 

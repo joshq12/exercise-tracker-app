@@ -1,7 +1,5 @@
 import models.User
 import service.UserAPI
-import utils.workoutAPI
-import utils.workoutMenu
 import utils.AnsiColor
 val api = UserAPI()
 
