@@ -50,13 +50,11 @@ User 1 ──< UserWeightWorkout >── 1 WeightExercise
 ```
 src/main/kotlin/
 ├── Main.kt              main menu and the user screens
+├── WorkoutMenu.kt       workout and exercise screens
 ├── ReportMenu.kt        report and search screens
 ├── models/              data classes (User, WeightExercise, UserWeightWorkout)
-├── service/             UserAPI, WeightExerciseAPI, WorkoutAPI, ReportAPI (data and logic, no printing)
-└── utils/
-    ├── WorkoutMenu.kt   workout and exercise screens
-    ├── Colors.kt coloured output (AnsiColor, printMenu, success, failure...)
-    └── vaildators.kt    email validation
+├── service/             UserAPI, WeightExerciseAPI, WorkoutAPI, ReportAPI
+└── utils/               Colors.kt (coloured output), vaildators.kt
 src/test/kotlin/         JUnit tests
 ```
 

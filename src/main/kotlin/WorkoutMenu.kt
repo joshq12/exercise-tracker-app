@@ -1,13 +1,9 @@
-package utils
-
-import api
-import listUsers
 import models.User
 import models.UserWeightWorkout
 import models.WeightExercise
-import readNumber
 import service.WeightExerciseAPI
 import service.WorkoutAPI
+import utils.AnsiColor
 
 val workoutAPI = WorkoutAPI()
 val exerciseAPI = WeightExerciseAPI()
