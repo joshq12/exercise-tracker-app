@@ -122,7 +122,7 @@ fun logWorkout() {
 
 fun listWorkoutsForUser() {
     val user = pickUser() ?: return
-    println("\nWorkouts for ${user.name}:")
+    utils.heading("Workouts for ${user.name}")
     listWorkouts(workoutAPI.forUser(user.id))
 }
 
